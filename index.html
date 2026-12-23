@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7e9e5" />
+<title>Fiza'ein — a little world of its own</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--paper:#fbf4ec;--pink:#f2d9d8;--rose:#bd6677;--wine:#542b3c;--ink:#3e2930;--muted:#806b70;--gold:#c89b58;--line:rgba(84,43,60,.14);--shadow:0 22px 70px rgba(89,47,59,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer}a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+#intro{position:fixed;inset:0;z-index:50;background:#100d10;color:#f1d58d;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1s ease,visibility 1s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{max-width:600px}.intro-kicker{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#c8a66d}.intro-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,8vw,5.7rem);line-height:1.08;margin:22px 0 14px;font-weight:500}.intro-sub{font-family:'Caveat',cursive;font-size:clamp(1.5rem,4vw,2rem);color:#e8c7cb}.enter{margin-top:35px;border:1px solid rgba(241,213,141,.6);background:transparent;color:#f1d58d;padding:14px 28px;border-radius:99px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;transition:.3s}.enter:hover{background:#f1d58d;color:#171014;transform:translateY(-3px)}
+main{opacity:0;transition:opacity 1.2s ease}main.ready{opacity:1}.topbar{position:fixed;z-index:15;top:0;left:0;width:100%;padding:16px 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(251,244,236,.92),rgba(251,244,236,0));pointer-events:none}.brand{font-family:'Playfair Display',serif;font-style:italic;color:var(--wine);font-size:20px;pointer-events:auto}.top-note{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:16;display:flex;flex-direction:column;gap:11px}.progress button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:#d9b9ba;transition:.3s}.progress button.active{height:24px;border-radius:8px;background:var(--rose)}
+section{position:relative;min-height:100svh;padding:110px 7vw 90px;display:flex;align-items:center;justify-content:center;overflow:hidden}.wrap{width:min(1050px,100%);margin:auto}.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);font-weight:700}.serif{font-family:'Playfair Display',serif}.script{font-family:'Caveat',cursive}.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,5.4rem);font-weight:500;line-height:1.06;color:var(--wine);margin:15px 0 20px}.body-copy{font-size:15px;line-height:1.95;color:var(--muted);max-width:570px}.center{text-align:center}.center .body-copy{margin-inline:auto}
+#home{background:radial-gradient(ellipse at 50% 48%,#fff8f0 0,#f5e1df 48%,#ead0d1 100%);text-align:center;min-height:100svh}.hero-orbit{position:absolute;width:min(78vw,690px);aspect-ratio:1;border:1px solid rgba(189,102,119,.18);border-radius:50%;animation:rotate 55s linear infinite}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(189,102,119,.13);border-radius:50%;inset:9%}.hero-orbit:after{inset:19%}@keyframes rotate{to{transform:rotate(360deg)}}.hero-content{position:relative;z-index:2}.hero-small{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose)}.hero-title{font-family:'Playfair Display',serif;font-size:clamp(4rem,13vw,10rem);font-weight:500;letter-spacing:-.07em;line-height:.92;color:var(--wine);margin:25px 0 10px}.hero-title span{font-style:italic;color:var(--rose)}.hero-line{font-family:'Caveat',cursive;font-size:clamp(1.5rem,4vw,2.5rem);color:#8d5d69}.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#9d7b80;display:flex;gap:12px;align-items:center}.scroll-hint:after{content:"";width:38px;height:1px;background:#c99ca4}
+#meaning{background:#f9f0e8}.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}.meaning-word{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,9rem);font-style:italic;color:var(--rose);line-height:.9}.meaning-word small{display:block;font:10px 'DM Sans';letter-spacing:.3em;text-transform:uppercase;margin:20px 0 0 8px;color:var(--muted)}.quote-mark{font:100px 'Playfair Display';line-height:.5;color:#dfb6b2}.meaning-quote{font:clamp(1.6rem,3.2vw,2.7rem)/1.4 'Caveat',cursive;color:var(--wine)}
+#tree{background:linear-gradient(180deg,#f4dfdf,#f8eee8);text-align:center}.tree-scene{height:310px;position:relative;margin:25px auto 0;max-width:600px}.trunk{position:absolute;bottom:0;left:50%;width:13px;height:0;background:linear-gradient(90deg,#73504b,#a87970);border-radius:10px;transform:translateX(-50%);animation:grow 3s ease-out forwards}.branch{position:absolute;bottom:70px;left:50%;width:5px;height:0;background:#99716c;border-radius:8px;transform-origin:bottom;animation:branch 2s 1.5s ease-out forwards}.b1{transform:rotate(-43deg)}.b2{transform:rotate(42deg)}.b3{transform:rotate(-70deg);height:0;animation-delay:2s}.b4{transform:rotate(68deg);height:0;animation-delay:2s}@keyframes grow{to{height:175px}}@keyframes branch{to{height:105px}}.blossoms{position:absolute;inset:0 5% 66px;opacity:0;animation:bloom 1.8s 2.9s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 5px 8px rgba(178,103,128,.12))}
+.flower{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%) scale(.2);animation:flowerOpen 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--delay)}
+.flower .petallet{position:absolute;width:13px;height:18px;left:10px;top:0;border-radius:80% 80% 48% 48%;transform-origin:50% 17px;background:linear-gradient(145deg,#fff0f1 0%,#f4c4d0 58%,#df9daf 100%);box-shadow:inset -1px -2px 3px rgba(174,91,117,.12)}
+.flower .petallet:nth-child(1){transform:rotate(0deg) translateY(-2px)}
+.flower .petallet:nth-child(2){transform:rotate(72deg) translateY(-2px)}
+.flower .petallet:nth-child(3){transform:rotate(144deg) translateY(-2px)}
+.flower .petallet:nth-child(4){transform:rotate(216deg) translateY(-2px)}
+.flower .petallet:nth-child(5){transform:rotate(288deg) translateY(-2px)}
+.flower .heart{position:absolute;width:7px;height:7px;border-radius:50%;left:13px;top:13px;background:#d79a57;box-shadow:0 0 0 2px rgba(255,238,203,.55)}
+@keyframes flowerOpen{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-28deg)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.13) rotate(7deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes bloom{to{opacity:1}}
+.tree-scene:after{content:"";position:absolute;bottom:0;left:50%;width:180px;height:15px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(121,77,78,.18),transparent 70%)}.petal{position:fixed;top:-20px;z-index:4;width:9px;height:13px;background:#e9b9c3;border-radius:80% 0 80% 0;opacity:.65;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(80px,110vh,0) rotate(650deg)}}.tree-caption{font:clamp(1.5rem,3vw,2.2rem) 'Caveat';color:var(--wine);margin-top:16px}
+#memories{background:#f8eee8}.memory-head{text-align:center;margin-bottom:42px}.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center}.polaroid{background:#fffdf9;padding:11px 11px 48px;box-shadow:0 12px 35px rgba(70,40,45,.13);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer;position:relative;border:1px solid rgba(255,255,255,.9)}.polaroid:hover{transform:rotate(0) translateY(-9px) scale(1.025);z-index:2}.photo{height:245px;background:linear-gradient(135deg,#f2d9dc,#f6e7d8 55%,#ead0c5);display:grid;place-items:center;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .placeholder{font:22px 'Caveat';color:#986b74;text-align:center;padding:15px}.photo:after{content:'✧';position:absolute;right:10px;top:7px;color:rgba(255,255,255,.85);font-size:20px;text-shadow:0 1px 8px rgba(100,50,70,.18);pointer-events:none}.polaroid p{position:absolute;bottom:9px;left:9px;right:9px;text-align:center;font:clamp(16px,1.7vw,20px)/1.05 'Caveat';color:#76505b;margin:0;min-height:32px;display:grid;place-items:center}.upload-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:25px}.upload-hint label{color:var(--rose);text-decoration:underline;cursor:pointer}.upload-hint input{display:none}
+#reveal{background:#efe0d9}.reveal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.scratch-wrap{max-width:440px;margin:auto}.scratch-card{position:relative;aspect-ratio:4/3;background:#d8b5a0;border:9px solid #f9f2e8;box-shadow:var(--shadow);overflow:hidden;border-radius:3px}.scratch-card img{width:100%;height:100%;object-fit:cover;display:block}.scratch-card canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.scratch-caption{text-align:center;font:21px 'Caveat';color:var(--wine);margin-top:18px}
+#letter{background:#f8eee8}.letter-paper{max-width:720px;margin:20px auto 0;padding:clamp(28px,6vw,65px);background:#fffaf1;box-shadow:0 25px 65px rgba(87,54,51,.13);position:relative;transform:rotate(-.5deg)}.letter-paper:before{content:"";position:absolute;inset:12px;border:1px solid rgba(189,102,119,.19);pointer-events:none}.letter-date{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#a77c78}.letter-paper h3{font:clamp(2rem,4vw,3.3rem) 'Caveat';font-weight:500;color:var(--wine);margin:22px 0}.letter-text{font:clamp(1.1rem,2vw,1.4rem)/1.85 'Caveat';color:#71535a;white-space:pre-line}.signature{font:2.2rem 'Caveat';text-align:right;color:var(--rose);margin-top:25px}
+#end{background:radial-gradient(ellipse at center,#6c354d,#291923 75%);color:#f8e9df;text-align:center}.end-title{font:clamp(3.4rem,10vw,8rem)/1 'Playfair Display';font-weight:500;color:#f7e8dc;margin:25px 0}.end-title em{color:#e9b8c1}.end-copy{font:clamp(1.5rem,3vw,2.2rem) 'Caveat';color:#e9c7cc}.restart{border:1px solid rgba(255,235,224,.45);border-radius:99px;padding:13px 25px;background:transparent;color:#f8e9df;margin-top:35px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.restart:hover{background:#f8e9df;color:#542b3c}
+footer{padding:25px;text-align:center;background:#291923;color:#bda3a5;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.fade.visible{opacity:1;transform:none}
+@media(max-width:700px){section{padding:95px 22px 75px}.topbar{padding:15px 20px}.top-note{font-size:8px}.progress{right:10px}.meaning-grid,.reveal-grid{grid-template-columns:1fr;gap:35px}.meaning-word{text-align:center}.polaroids{grid-template-columns:repeat(2,1fr);gap:16px}.photo{height:175px}.polaroid{padding:8px 8px 40px}.polaroid p{font-size:17px}.tree-scene{height:260px}.letter-paper{padding:32px 27px}.letter-paper:before{inset:8px}}
+@media(max-width:390px){.polaroids{gap:10px}.photo{height:145px}.top-note{display:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="intro">
+  <div class="intro-inner">
+    <div class="intro-kicker">a small place, made with feeling</div>
+    <h1 class="intro-title">Look what the<br>fiza carried here.</h1>
+    <div class="intro-sub">a little world with your name on it ♡</div>
+    <button class="enter" id="enter">step inside&nbsp; →</button>
+  </div>
+</div>
+<header class="topbar"><div class="brand">Fiza'ein.</div><div class="top-note">somewhere between a memory & a feeling</div></header>
+<nav class="progress" aria-label="Page sections">
+  <button class="active" data-go="home" aria-label="Beginning"></button><button data-go="meaning" aria-label="Meaning"></button><button data-go="tree" aria-label="Growing"></button><button data-go="portraits" aria-label="Her portraits"></button><button data-go="reveal" aria-label="Surprise"></button><button data-go="letter" aria-label="Letter"></button><button data-go="end" aria-label="Ending"></button>
+</nav>
+<main id="main">
+<section id="home">
+  <div class="hero-orbit"></div>
+  <div class="hero-content fade">
+    <div class="hero-small">a story that doesn't need a name</div>
+    <h1 class="hero-title">Fiza<span>'ein</span></h1>
+    <div class="hero-line">because some people become the atmosphere.</div>
+  </div>
+  <div class="scroll-hint">take your time</div>
+</section>
+<section id="meaning">
+  <div class="wrap meaning-grid">
+    <div class="fade"><div class="eyebrow">01 — the meaning</div><div class="meaning-word">Fiza<small>noun · the air around us</small></div></div>
+    <div class="fade"><div class="quote-mark">“</div><div class="meaning-quote">Fiza is the atmosphere of a feeling.<br>Somewhere, somehow, a person becomes part of the air around you.</div><p class="body-copy">Not always in the room. Not always within reach. And yet, in the quietest moments, something of them stays.</p></div>
+  </div>
+</section>
+<section id="tree">
+  <div class="wrap center fade">
+    <div class="eyebrow">02 — things that keep growing</div>
+    <h2 class="section-title">Some feelings<br><em>find their own seasons.</em></h2>
+    <p class="body-copy">They grow quietly. In ordinary conversations, in unexpected smiles, in little things that somehow become worth remembering.</p>
+    <div class="tree-scene" aria-label="An animated flowering tree">
+      <div class="trunk"></div><div class="branch b1"></div><div class="branch b2"></div><div class="branch b3"></div><div class="branch b4"></div>
+      <div class="blossoms" id="blossoms"></div>
+    </div>
+    <div class="tree-caption">and then, one day, everything is in bloom.</div>
+  </div>
+</section>
+<section id="portraits">
+  <div class="wrap">
+    <div class="memory-head fade"><div class="eyebrow">03 — six little appreciations</div><h2 class="section-title">A gallery of<br><em>her kind of magic.</em></h2><p class="body-copy">Not memories of us. Just six little frames of you — and six things I hope you never forget about yourself.</p></div>
+    <div class="polaroids">
+      <div class="polaroid fade" style="--r:-3deg"><div class="photo"><img src="f2.jpeg" alt="Her photograph"></div><p>pretty, without even trying.</p></div>
+      <div class="polaroid fade" style="--r:2deg"><div class="photo"><img src="f3.jpeg" alt="Her photograph"></div><p>that smile deserves its own sunshine.</p></div>
+      <div class="polaroid fade" style="--r:-1deg"><div class="photo"><img src="f1.jpeg" alt="Her photograph"></div><p>softness, with a little mischief.</p></div>
+      <div class="polaroid fade" style="--r:2deg"><div class="photo"><img src="f6.jpeg" alt="Her photograph"></div><p>you make ordinary look lovely.</p></div>
+      <div class="polaroid fade" style="--r:-2deg"><div class="photo"><img src="f5.jpeg" alt="Her photograph"></div><p>a whole little universe in one frame.</p></div>
+      <div class="polaroid fade" style="--r:3deg"><div class="photo"><img src="f4.jpeg" alt="Her photograph"></div><p>beautiful — in ways a photo can't hold.</p></div>
+    </div>
+    <div class="upload-hint">Make this gallery hers: <label for="photos">add up to 6 of her photographs</label><input id="photos" type="file" accept="image/*" multiple></div>
+  </div>
+</section>
+<section id="reveal">
+  <div class="wrap reveal-grid">
+    <div class="fade"><div class="eyebrow">04 — something hidden</div><h2 class="section-title">A little thing<br><em>under the surface.</em></h2><p class="body-copy">There are things better revealed slowly. Scratch the card to uncover the photograph underneath. You can replace the hidden image with your own.</p></div>
+    <div class="scratch-wrap fade"><div class="scratch-card"><img id="secretPhoto" alt="Hidden photograph" src="s1.jpeg"><canvas id="scratch"></canvas></div><div class="scratch-caption">scratch gently. there's a memory waiting ♡</div><div class="upload-hint"><label for="secretUpload">choose the hidden photograph</label><input id="secretUpload" type="file" accept="image/*"></div></div>
+  </div>
+</section>
+<section id="letter">
+  <div class="wrap fade center"><div class="eyebrow">05 — a page, just for you</div><h2 class="section-title">Things I don't always<br><em>know how to say.</em></h2>
+    <article class="letter-paper" contenteditable="true" spellcheck="true" aria-label="Editable personal letter">
+      <div class="letter-date">a note from somewhere in my thoughts</div>
+      <h3>Hey, you.</h3>
+      <div class="letter-text">I don't know if I will ever find the perfect words for everything I feel. Maybe that's why I keep turning feelings into little pieces of writing.
+
+Some people arrive without making a grand entrance. They become part of your everyday — a conversation you look forward to, a name that makes an ordinary notification feel different, a thought that visits when the day gets quiet.
+
+I don't want to make this into a promise that asks anything from you. I just wanted to make something that says: your presence has made its own little place in my world.
+
+And if you ever wonder what this is called, I think I have a word for it.
+
+Fiza'ein.</div>
+      <div class="signature">— R.</div>
+    </article>
+    <p class="upload-hint">You can tap the letter and edit every word before sharing this page.</p>
+  </div>
+</section>
+<section id="end">
+  <div class="wrap fade"><div class="eyebrow" style="color:#e5b5bd">and that's the little world</div><h2 class="end-title">Still here.<br><em>In the fiza.</em></h2><div class="end-copy">Some stories are not finished.<br>Some feelings don't need an ending.</div><button class="restart" id="restart">read it all again ↗</button></div>
+</section>
+</main>
+<footer>made slowly, with feeling · Fiza'ein</footer>
+<script>
+const intro=document.getElementById('intro'),main=document.getElementById('main');
+document.getElementById('enter').addEventListener('click',()=>{intro.classList.add('hide');main.classList.add('ready');setTimeout(()=>document.getElementById('home').scrollIntoView({behavior:'smooth'}),150)});
+document.getElementById('restart').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});intro.classList.remove('hide');main.classList.remove('ready')});
+const sections=[...document.querySelectorAll('section')],dots=[...document.querySelectorAll('.progress button')];
+dots.forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');const i=sections.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('active',i===j));}}),{threshold:.22});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+sections.forEach(s=>observer.observe(s));
+const blossoms=document.getElementById('blossoms');
+// A deliberately composed canopy: clustered blossoms follow the branches,
+// with varied scale and staggered opening so the tree feels full, not noisy.
+const bloomPoints = [
+ [17,25],[24,17],[32,24],[39,13],[46,22],[53,12],[61,20],[69,14],[77,25],[84,34],
+ [12,43],[21,39],[30,34],[38,42],[47,34],[56,40],[65,32],[74,40],[88,47],
+ [19,57],[29,53],[39,58],[50,51],[60,57],[71,53],[81,59],
+ [34,70],[45,67],[56,69],[67,68]
+];
+bloomPoints.forEach(([x,y],i)=>{
+ const flower=document.createElement('span');flower.className='flower';
+ flower.style.left=x+'%';flower.style.top=y+'%';flower.style.setProperty('--delay',(2.8+(i%9)*.12)+'s');
+ const petals=Array.from({length:5},()=>'<i class="petallet"></i>').join('');
+ flower.innerHTML=petals+'<i class="heart"></i>';blossoms.appendChild(flower);
+});
+for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*20)+'s';p.style.opacity=(.25+Math.random()*.45);document.body.appendChild(p)}
+// Photo uploader: six chosen images fill the six scrapbook frames.
+document.getElementById('photos').addEventListener('change',e=>{[...e.target.files].slice(0,6).forEach((file,i)=>{const reader=new FileReader();reader.onload=ev=>{const photo=document.querySelectorAll('.polaroid .photo')[i];photo.innerHTML='';const img=document.createElement('img');img.src=ev.target.result;img.alt='Uploaded memory '+(i+1);photo.appendChild(img)};reader.readAsDataURL(file)})});
+// Secret image uploader.
+document.getElementById('secretUpload').addEventListener('change',e=>{const file=e.target.files[0];if(file){const reader=new FileReader();reader.onload=ev=>document.getElementById('secretPhoto').src=ev.target.result;reader.readAsDataURL(file)}});
+// Touch + mouse scratch-off canvas.
+const canvas=document.getElementById('scratch'),ctx=canvas.getContext('2d');let drawing=false,cleared=false;
+function setupScratch(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';const g=ctx.createLinearGradient(0,0,rect.width,rect.height);g.addColorStop(0,'#d8bd8b');g.addColorStop(.5,'#f0dfbd');g.addColorStop(1,'#c6a36f');ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);ctx.fillStyle='rgba(111,75,57,.65)';ctx.font='600 17px DM Sans';ctx.textAlign='center';ctx.fillText('SCRATCH TO REVEAL',rect.width/2,rect.height/2-5);ctx.font='26px Caveat';ctx.fillText('a little memory ♡',rect.width/2,rect.height/2+28);ctx.globalCompositeOperation='destination-out';}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function scratch(e){if(!drawing||cleared)return;const p=point(e);ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();checkCleared()}
+function checkCleared(){const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let transparent=0;for(let i=3;i<data.length;i+=32)if(data[i]===0)transparent++;if(transparent/(data.length/32)>.48){canvas.style.transition='opacity .7s';canvas.style.opacity='0';cleared=true;setTimeout(()=>canvas.style.display='none',750)}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e)});canvas.addEventListener('pointermove',scratch);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drawing=false));
+window.addEventListener('load',setupScratch);window.addEventListener('resize',()=>{if(!cleared){canvas.style.display='block';canvas.style.opacity='1';setupScratch()}});
+</script>
+</body>
+</html>
